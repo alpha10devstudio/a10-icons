@@ -1,0 +1,27 @@
+name: Auto Build A10 Icons
+
+on:
+  push:
+    paths:
+      - 'icons/**'  # যখনই icons ফোল্ডারে নতুন SVG দেওয়া হবে, এটা চালু হবে
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+
+      - name: Run Build Script
+        run: php build.php
+
+      - name: Commit and Push CSS
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: "Auto generated A10 CSS"
+          file_pattern: 'css/*.css'
